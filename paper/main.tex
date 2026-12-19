@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,amsmath}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When a tie is the right prediction\par}
+\vspace{4pt}
+{\large What Kendall's tau leaves out about direction\par}
+\vspace{5pt}
+Jonas Moss \quad $\cdot$ \quad Working draft
+\end{center}
+
+\textbf{Abstract.}
+An exam mark can tell us exactly who passed. Knowing who passed tells us
+much less about the marks. Kendall's $\tau_b$ gives the same value in
+both directions. We propose a
+score that asks how much better we can order pairs by using one variable
+to predict the other. The key is to let the prediction rule tie adjacent
+values. In a ten-student example, the rule eliminates all ordering loss
+in one direction and less than half in the other.
+
+\section*{What does a pass tell us?}
+
+Ten students earn marks from 1 to 10, one student at each mark. A mark
+of 8 or higher earns a pass. Suppose we know that one student earned
+8 and another earned 10. Did they get the same result? Yes, both passed. Now turn the question
+around. If all we know is that both passed, who earned the higher mark?
+The pass list gives us no way to tell.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{marks.pdf}
+\caption{The same ten students, with the predictor on the horizontal axis.
+In A, every mark leads to a single result. In B, a single result leads
+to several possible marks. Each dot or triangle represents one student.}
+\label{fig:marks}
+\end{figure}
+
+Kendall's $\tau_b$ is $0.68$ either way. It measures agreement between
+two rankings, so exchanging them leaves the answer unchanged
+\cite{kendall1945}. For prediction, we want the answer to change.
+A tie in the outcome is something we may predict correctly. A tie in the
+predictor limits what we can learn.
+
+Directional measures have a long history, including Goodman and Kruskal's
+$\lambda$ and Somers' $D$ \cite{goodman1954,somers1962}. Here we ask
+a specific question. \emph{How much ordering error can we avoid if we
+let the predictor tell us when to declare a tie?}
+
+\section*{How to score a tie}
+
+Take two students at a time. Predict whether the first ranks below, level
+with, or above the second. A correct prediction costs nothing. Confusing
+a tie with a difference costs one point. Reversing the order costs two,
+since we have crossed from one side of a tie to the other.
+
+\newpage
+\section*{What the pass list preserves}
+First predict a tie for everyone. This costs one point for every pair
+with different outcomes. Then sort the predictor values and group adjacent
+values to minimize the loss. Values in the same group share a rank.
+As with $R^2$, we report the fraction of the original loss we save.
+
+
+\textbf{From marks to results.}
+There are $7\times3=21$ pairs in which one student passed and the other
+failed. Predicting a tie for everyone costs 21 points. Grouping marks
+1 through 7 together and 8 through 10 together costs nothing.
+The score is \textbf{1}.
+
+\textbf{From results to marks.}
+All 45 pairs have different marks. Knowing the results settles the order
+of the 21 pairs that straddle the pass threshold. It leaves 24 pairs
+unresolved, including the two students who earned 8 and 10. The score
+is \textbf{21/45, or 0.47}. We have lost more than half of the pairwise distinctions by discarding the marks.
+
+\section*{When the cutoff is imperfect}
+
+Suppose a second examiner passes the student with 7 and fails the one
+with 8, leaving the other decisions unchanged. One best rule now groups
+the marks into three bands, 1--6, 7--8 and 9--10. It gives the two
+borderline students the same rank. It can still place both above the
+first band and below the last. The tie costs one point. The student with 8 ranks above six others who also failed, and the
+one with 7 ranks below two others who also passed. These eight false
+distinctions bring the loss to 9. The score is now \textbf{0.57}. A binary outcome can thus benefit
+from more than two predicted ranks.
+
+The sample score describes how well the rule orders the observed pairs.
+To assess future performance, learn the grouping on one sample and
+score it on another. The direction matters, too. If larger predictor
+values should imply smaller outcomes, reverse the predictor first.
+
+\appendix
+\section*{Appendix. Definition and computation}
+\small
+Let $(X,Y)$ and $(X',Y')$ be independent draws from the same population,
+with $X$ the outcome and $Y$ the predictor. For nonconstant $X$, define
+\[
+ \xi(X\mid Y)=1-
+ \frac{\inf_{f\ \mathrm{nondecreasing}}
+ E\,|\operatorname{sgn}(X-X')-\operatorname{sgn}(f(Y)-f(Y'))|}
+ {\Pr(X\ne X')}.
+\]
+Here $\operatorname{sgn}(0)=0$. The constant rule is eligible, so
+$0\leq\xi\leq 1$. With continuous margins, restricting the infimum
+to strictly increasing rules gives Kendall's $\tau$. Each reversal costs
+two and the baseline loss is one.
+
+For a sample, average the loss and the indicator of unequal outcomes
+over the same unordered pairs. In the R package \texttt{monokendall},
+\texttt{mono\_tau(y, x)} takes the predictor first and finds the best
+grouping by dynamic programming.
+\setlength{\parskip}{0pt}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
