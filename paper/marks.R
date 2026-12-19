@@ -9,7 +9,7 @@ xi <- function(a,b) unname(fit(a,b)$estimate)
 stopifnot(
   abs(cor(x,y,method="kendall")-sqrt(21/45))<1e-12,
   xi(y,x)==1, abs(xi(x,y)-21/45)<1e-12,
-  abs(xi(y,changed)-12/21)<1e-12, fit(y,changed)$multiple
+  abs(xi(y,changed)-20/21)<1e-12, fit(y,changed)$multiple
 )
 pdf("marks.pdf", width=7.1, height=2.64, useDingbats=FALSE, pointsize=11)
 ink <- "#172F42"

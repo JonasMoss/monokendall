@@ -1,11 +1,18 @@
 # Paper workspace
 
-[Read the two-page draft](main.pdf) or edit [main.tex](main.tex).
-The figure uses constructed observations. Real-data applications are
-reserved for a later draft.
+The package now ignores equal-outcome pairs (lambda = 0). See
+[the comparison](lambda.md) and [updated applications](examples.md).
+The manuscript and finite Lean examples use the current score.
+The older research notes and coverage experiments below use the previous
+tie penalty. Their coverage results do not apply to the current package.
 
-From this directory, run the following with monokendall installed.
+[Read the three-page draft](main.pdf) or edit [main.tex](main.tex).
+See [applications](examples.md) for data sources and dependencies.
 
+From this directory, run the following with the updated local package installed.
+
+    python examples.py
+    Rscript examples.R
     Rscript marks.R
     pdflatex main.tex
     bibtex main
@@ -18,7 +25,7 @@ and checks the worked examples, including a computation over the 512
 cut masks via native_decide. The general population and asymptotic
 arguments below remain informal.
 
-## Research notes
+## Historical research notes
 
 These are working notes. Start with [population risk](population.md)
 and [ties](population-ties.md). The [estimator](inference.md) leads to
@@ -27,7 +34,7 @@ the [regular case](proof.md), [multiple optima](nonunique.md) and
 
 [Implementation notes](implementation.md) and [approximation ideas](fast.md)
 cover the algorithms. To reproduce the binary coverage experiments,
-install the package and run these commands from this directory.
+install the previous lambda = 1 package and run these commands from this directory.
 
 ```sh
 Rscript exact.R

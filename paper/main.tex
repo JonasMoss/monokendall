@@ -1,118 +1,167 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=25mm]{geometry}
+\usepackage[margin=24mm]{geometry}
 \usepackage{graphicx,amsmath}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{4pt}
 \raggedbottom
 \begin{document}
 \begin{center}
-{\LARGE\bfseries When a tie is the right prediction\par}
+{\LARGE\bfseries Which student scored higher?\par}
+\vspace{3pt}
+{\large Ties and the direction of rank prediction\par}
 \vspace{4pt}
-{\large What Kendall's tau leaves out about direction\par}
-\vspace{5pt}
 Jonas Moss \quad $\cdot$ \quad Working draft
 \end{center}
 
 \textbf{Abstract.}
-An exam mark can tell us exactly who passed. Knowing who passed tells us
-much less about the marks. Kendall's $\tau_b$ gives the same value in
-both directions. We propose a
-score that asks how much better we can order pairs by using one variable
-to predict the other. The key is to let the prediction rule tie adjacent
-values. In a ten-student example, the rule eliminates all ordering loss
-in one direction and less than half in the other.
+Exam marks can tell us exactly who passed, yet a pass list leaves many
+marks in doubt. Kendall's $\tau_b$ gives the same answer in both directions.
+We ask how often we can pick the higher of two unequal outcomes using
+a predictor whose values we may group but never reorder. The score measures
+the fraction of guessing error we can avoid. With a binary outcome it equals
+twice the largest area under the ROC curve obtainable by grouping adjacent values minus one. We illustrate
+the difference between directions with school grades, early language and
+eyewitness decisions.
 
 \section*{What does a pass tell us?}
-
-Ten students earn marks from 1 to 10, one student at each mark. A mark
-of 8 or higher earns a pass. Suppose we know that one student earned
-8 and another earned 10. Did they get the same result? Yes, both passed. Now turn the question
-around. If all we know is that both passed, who earned the higher mark?
-The pass list gives us no way to tell.
+Ten students earn marks from 1 to 10, one at each mark. A mark of 8 or
+higher earns a pass (Figure~\ref{fig:marks}). Pick a student who passed and
+one who failed. If you see only their marks, can you tell who passed?
+Every time. Now pick two students with different marks and look only at
+their results. If both passed, either could have earned the higher mark.
 
 \begin{figure}[h!]
 \centering
-\includegraphics[width=\linewidth]{marks.pdf}
-\caption{The same ten students, with the predictor on the horizontal axis.
-In A, every mark leads to a single result. In B, a single result leads
-to several possible marks. Each dot or triangle represents one student.}
+\includegraphics[width=.94\linewidth]{marks.pdf}
+\caption{Each panel shows the same ten students. Read from the horizontal
+axis to the vertical axis. In B, knowing that a student passed leaves
+three possible marks.}
 \label{fig:marks}
 \end{figure}
 
 Kendall's $\tau_b$ is $0.68$ either way. It measures agreement between
-two rankings, so exchanging them leaves the answer unchanged
-\cite{kendall1945}. For prediction, we want the answer to change.
-A tie in the outcome is something we may predict correctly. A tie in the
-predictor limits what we can learn.
+rankings, so exchanging them leaves the answer unchanged \cite{kendall1945}.
+For prediction, exchanging the variables changes which pairs we ask about.
 
-Directional measures have a long history, including Goodman and Kruskal's
-$\lambda$ and Somers' $D$ \cite{goodman1954,somers1962}. Here we ask
-a specific question. \emph{How much ordering error can we avoid if we
-let the predictor tell us when to declare a tie?}
+\section*{A choice between two people}
+Consider only pairs whose outcomes differ. Pick the person with the higher
+predictor value. We may group adjacent predictor values together, giving
+them the same rank. Whenever the predicted ranks tie, toss a fair coin.
+Count a correct choice as one point, a wrong choice as zero and a coin
+toss as half a point on average.
 
-\section*{How to score a tie}
-
-Take two students at a time. Predict whether the first ranks below, level
-with, or above the second. A correct prediction costs nothing. Confusing
-a tie with a difference costs one point. Reversing the order costs two,
-since we have crossed from one side of a tie to the other.
+In the forward direction all $7\times3=21$ eligible pairs are easy.
+In reverse, all 45 pairs are eligible. The pass list settles 21 and
+leaves 24 to chance. We expect $21+24/2=33$ correct choices, or 73\%.
 
 \newpage
-\section*{What the pass list preserves}
-First predict a tie for everyone. This costs one point for every pair
-with different outcomes. Then sort the predictor values and group adjacent
-values to minimize the loss. Values in the same group share a rank.
-As with $R^2$, we report the fraction of the original loss we save.
+\section*{How much better than guessing?}
+Guessing gets half the choices wrong. As with $R^2$, we ask what fraction
+of the baseline error we can eliminate. If the best grouping gives
+accuracy $A$, our score is
+\[
+ \xi=1-\frac{1-A}{1/2}=2A-1.
+\]
+The marks predict the result with a score of 1. In reverse the score is
+$2(33/45)-1=0.47$. This is the fraction of pairs the pass list settles.
 
-
-\textbf{From marks to results.}
-There are $7\times3=21$ pairs in which one student passed and the other
-failed. Predicting a tie for everyone costs 21 points. Grouping marks
-1 through 7 together and 8 through 10 together costs nothing.
-The score is \textbf{1}.
-
-\textbf{From results to marks.}
-All 45 pairs have different marks. Knowing the results settles the order
-of the 21 pairs that straddle the pass threshold. It leaves 24 pairs
-unresolved, including the two students who earned 8 and 10. The score
-is \textbf{21/45, or 0.47}. We have lost more than half of the pairwise distinctions by discarding the marks.
-
-\section*{When the cutoff is imperfect}
-
+\textbf{When does grouping help?}
 Suppose a second examiner passes the student with 7 and fails the one
-with 8, leaving the other decisions unchanged. One best rule now groups
-the marks into three bands, 1--6, 7--8 and 9--10. It gives the two
-borderline students the same rank. It can still place both above the
-first band and below the last. The tie costs one point. The student with 8 ranks above six others who also failed, and the
-one with 7 ranks below two others who also passed. These eight false
-distinctions bring the loss to 9. The score is now \textbf{0.57}. A binary outcome can thus benefit
-from more than two predicted ranks.
+with 8. Following the marks gives one wrong choice in 21. Grouping 7 and
+8 together replaces that mistake with a guess and leaves every other
+eligible comparison intact. No nondecreasing rule can put 7 above 8,
+so this is the best we can do. The score rises from $19/21$ for the
+original ranking to $20/21$ after grouping.
 
-The sample score describes how well the rule orders the observed pairs.
-To assess future performance, learn the grouping on one sample and
-score it on another. The direction matters, too. If larger predictor
-values should imply smaller outcomes, reverse the predictor first.
+With a binary outcome each eligible pair contains one positive and one
+negative case. The chance of ranking the positive case higher, with half
+credit for ties, is the area under the receiver operating characteristic
+curve (AUC). Our grouping maximizes this AUC subject to preserving order.
+
+\section*{Three examples}
+\begin{center}
+\includegraphics[width=\linewidth]{examples.pdf}
+\par\small Observed percentages at each predictor value. Panel B groups
+counts in bins of 25 for display. All fits use the original values.
+\end{center}
+\textbf{School grades.} In a Portuguese language course \cite{student},
+49 of 72 students with a second-period grade of 9 earned at least 10 out
+of 20 as their final grade. The other 23 fell short. The earlier grade
+thus leaves genuine uncertainty about the final result.
+
+\textbf{Early language.} Among 20 Danish caregiver reports listing exactly
+35 words, seven indicated that the child combined words \cite{wordbank}.
+Across all reports, given one child who combined words and one who did
+not, vocabulary size identified the former with 96.1\% accuracy. Given
+two different vocabulary sizes, knowing which children combined words
+identified the larger vocabulary with only 65.9\% accuracy.
+
+\textbf{Eyewitness decisions.} In simultaneous lineups \cite{ayala},
+79 of 180 decisions at confidence 30 were correct, compared with 68 of
+173 at confidence 40. The fitted ranking ties these two ratings. The
+gain is small. AUC increases from 0.7111 to 0.7115.
+
+\newpage
+\section*{Reading the two directions}
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrr@{}}
+\hline
+Predictor $\to$ outcome & $n$ & $\tau_b$ & Forward $\xi$ & Reverse $\xi$\\
+\hline
+Earlier grade $\to$ final pass & 649 & .498 & .923 (.918) & .268 (.209)\\
+Vocabulary $\to$ combines words & 3,606 & .540 & .923 (.918) & .317 (.317)\\
+Confidence $\to$ correct decision & 2,773 & .307 & .423 (.421) & .224 (.224)\\
+\hline
+\end{tabular}
+\par\smallskip
+Fitted scores with held-out scores in parentheses. Reverse exchanges the two variables.
+\end{center}
+
+The grades and vocabulary examples have almost identical forward scores.
+In reverse, a binary predictor forces a guess whenever the two people
+have the same status. How often that happens depends on the mix of
+people in the sample. The scores describe these samples and the
+chosen ordering. They cannot establish a causal direction.
+
+Choosing groups and evaluating them on the same pairs can exaggerate
+performance. For grades, we trained on each school and evaluated on the
+other. The reverse score fell from .268 to .209. This comparison also
+changes the pairs we evaluate, since it excludes pairs across schools.
+For language and lineups we used five folds. These checks are exploratory.
+We chose the illustrations after examining several datasets.
 
 \appendix
-\section*{Appendix. Definition and computation}
+\section*{Appendix. Definition and estimation}
 \small
-Let $(X,Y)$ and $(X',Y')$ be independent draws from the same population,
-with $X$ the outcome and $Y$ the predictor. For nonconstant $X$, define
+Let $(X,Y)$ and $(X',Y')$ be independent draws from the same distribution
+of ordered real variables, with predictor $X$ and nonconstant outcome $Y$.
+For nondecreasing $f$, put $V=\operatorname{sgn}(Y-Y')$ and
+$U_f=\operatorname{sgn}(f(X)-f(X'))$, with $\operatorname{sgn}(0)=0$.
+Then
 \[
- \xi(X\mid Y)=1-
- \frac{\inf_{f\ \mathrm{nondecreasing}}
- E\,|\operatorname{sgn}(X-X')-\operatorname{sgn}(f(Y)-f(Y'))|}
- {\Pr(X\ne X')}.
+ \xi(Y\mid X)=\sup_f E[V U_f\mid Y\ne Y']
+ =1-\inf_f E[|V-U_f|\mid Y\ne Y'].
 \]
-Here $\operatorname{sgn}(0)=0$. The constant rule is eligible, so
-$0\leq\xi\leq 1$. With continuous margins, restricting the infimum
-to strictly increasing rules gives Kendall's $\tau$. Each reversal costs
-two and the baseline loss is one.
+On eligible pairs $|V-U_f|=1-VU_f$. A constant rule gives zero gain,
+so $0\leq\xi\leq1$. A constant outcome leaves the score undefined.
+Reverse the predictor first if smaller values should predict larger outcomes.
 
-For a sample, average the loss and the indicator of unequal outcomes
-over the same unordered pairs. In the R package \texttt{monokendall},
-\texttt{mono\_tau(y, x)} takes the predictor first and finds the best
-grouping by dynamic programming.
+Directional measures include Goodman and Kruskal's $\lambda$ and Somers'
+$D$ \cite{goodman1954,somers1962}. For strictly increasing $f$ the gain is
+Somers' $D$ with the denominator counting pairs unequal in $Y$. With
+continuous margins this reduces to Kendall's $\tau$. Allowing flat
+segments lets us replace local reversals by guesses.
+
+For a sample, maximize the average product $VU_f$ over unordered pairs
+with unequal outcomes. The R function \texttt{monokendall::mono\_tau(x,y)}
+uses dynamic programming over contiguous groups of distinct predictor
+values. For held-out scores, assign new values using midpoints between
+training groups. Pool correct choices and half credits across test folds
+and divide by the total number of eligible within-fold pairs before
+rescaling. The language data cover ages 16--36 months. For lineups we
+include filler choices and count hits and correct rejections as correct.
+\footnotesize
 \setlength{\parskip}{0pt}
 \bibliographystyle{unsrt}
 \bibliography{references}

@@ -5,8 +5,8 @@ import Std
 namespace Marks
 
 def loss (actual predicted : Ordering) : Nat :=
-  if actual == predicted then 0 else
-  if actual == .eq || predicted == .eq then 1 else 2
+  if actual == .eq || actual == predicted then 0 else
+  if predicted == .eq then 1 else 2
 
 theorem tied_input (a b x : Nat) (f : Nat → Nat) :
     loss (compare a b) (compare (f x) (f x)) =
@@ -81,5 +81,5 @@ theorem attained : total (marks.zip result) = 24 := by decide
 
 theorem changed_minimum :
     (costs changed).length = 512 ∧
-    (costs changed).min? = some 9 := by native_decide
+    (costs changed).min? = some 1 := by native_decide
 end Marks
