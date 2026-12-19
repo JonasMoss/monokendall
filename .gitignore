@@ -1,0 +1,7 @@
+*.o
+*.dll
+*.so
+*.tar.gz
+*.Rcheck/
+.Rhistory
+/rao60.rds

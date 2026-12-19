@@ -1,0 +1,6 @@
+useDynLib(monokendall, .registration = TRUE)
+importFrom(Rcpp, evalCpp)
+export(mono_tau)
+export(mono_ci)
+export(mono_null)
+export(mono_table_ci)

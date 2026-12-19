@@ -1,0 +1,16 @@
+Package: monokendall
+Type: Package
+Title: Monotone Prediction by Pairwise Ordering
+Version: 0.0.2
+Authors@R: person("Jonas", "Moss", role = c("aut", "cre"), email = "24292739+JonasMoss@users.noreply.github.com")
+Description: Fits an exact monotone partition minimizing absolute pairwise
+    sign loss with ties, and computes deterministic confidence intervals for binary,
+    ordered and continuous observations.
+License: file LICENSE
+Encoding: UTF-8
+Imports: Rcpp, nloptr
+LinkingTo: Rcpp
+Depends: R (>= 4.0.0)
+SystemRequirements: C++17
+URL: https://github.com/JonasMoss/monokendall
+BugReports: https://github.com/JonasMoss/monokendall/issues
