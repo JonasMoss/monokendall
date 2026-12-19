@@ -1,5 +1,8 @@
 # monokendall <img src="man/figures/logo.png" align="right" width="140" alt="A puffin climbing a step function" />
 
+[![R CMD check](https://github.com/JonasMoss/monokendall/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/JonasMoss/monokendall/actions/workflows/R-CMD-check.yaml)
+[![License: CC0 1.0](https://img.shields.io/badge/license-CC0%201.0-blue.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
+
 **Work in progress · 0.0.2**
 
 How well does the order of `x` predict the order of `y`? **monokendall**

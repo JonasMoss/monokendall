@@ -6,7 +6,7 @@ Authors@R: person("Jonas", "Moss", role = c("aut", "cre"), email = "24292739+Jon
 Description: Fits an exact monotone partition minimizing absolute pairwise
     sign loss with ties, and computes deterministic confidence intervals for binary,
     ordered and continuous observations.
-License: file LICENSE
+License: CC0
 Encoding: UTF-8
 Imports: Rcpp, nloptr
 LinkingTo: Rcpp
