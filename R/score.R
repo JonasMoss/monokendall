@@ -19,6 +19,6 @@ score_bounds <- function(s, aa, ab, bb, z) {
 wilson_bounds <- function(k, n, z) {
   mid <- (k + z^2 / 2) / (n + z^2)
   w <- z * sqrt(k * (1 - k / n) + z^2 / 4) / (n + z^2)
-  transform <- function(p) pmax(0, 2 * pmin(1, pmax(0, p))^2 - 1)
+  transform <- function(p) pmax(0, 2 * pmin(1, pmax(0, p)) - 1)
   cbind(lower = transform(mid - w), upper = transform(mid + w))
 }

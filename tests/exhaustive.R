@@ -15,7 +15,7 @@ for (i in 1:500) {
   fit <- suppressWarnings(mono_tau(x, y, regular = TRUE))
   rankx <- match(x, sort(unique(x)))
   sy <- sign(outer(y, y, "-"))
-  loss <- function(z) abs(sy - sign(outer(z, z, "-")))
+  loss <- function(z) abs(sy) * abs(sy - sign(outer(z, z, "-")))
   costs <- vapply(0:(2^(max(rankx) - 1) - 1), function(mask) {
     cuts <- as.integer(intToBits(mask))[seq_len(max(rankx) - 1)]
     sum(loss(cumsum(c(1, cuts))[rankx]))
@@ -34,7 +34,7 @@ for (i in 1:50) {
   x <- rep(0:1, each = 10)
   y <- sample.int(6, 20, TRUE)
   b <- abs(sign(outer(y, y, "-")))
-  g <- b - abs(sign(outer(x, x, "-")) - sign(outer(y, y, "-")))
+  g <- b - b * abs(sign(outer(x, x, "-")) - sign(outer(y, y, "-")))
   s <- sum(g) / sum(b)
   se <- sd(2 * rowMeans(g - s * b) / mean(b)) / sqrt(20)
   ref <- pmin(1, pmax(0, s + c(-1, 1) * qnorm(.975) * se))
@@ -47,14 +47,14 @@ for (n in c(10, 60)) {
     y <- ifelse(seq_len(n) <= k, x, 1 - x)
     ci <- mono_ci(x, y, method = "wilson")
     ref <- suppressWarnings(prop.test(k, n, correct = FALSE)$conf.int)
-    stopifnot(max(abs(ci - pmax(0, 2 * ref^2 - 1))) < 1e-10)
+    stopifnot(max(abs(ci - pmax(0, 2 * ref - 1))) < 1e-10)
   }
 }
 for (i in 1:50) {
   x <- rep(0:1, each = 30)
   y <- sample.int(5, 60, TRUE) + x * 2
   b <- abs(sign(outer(y, y, "-")))
-  g <- b - abs(sign(outer(x, x, "-")) - sign(outer(y, y, "-")))
+  g <- b - b * abs(sign(outer(x, x, "-")) - sign(outer(y, y, "-")))
   ci <- mono_ci(x, y, method = "score")
   for (t in ci[ci > 0 & ci < 1]) {
     se <- sd(2 * rowMeans(g - t * b) / mean(b)) / sqrt(60)
@@ -81,7 +81,7 @@ for (n4 in list(c(33, 3, 6, 18), c(12, 18, 7, 23), c(42, 3, 3, 12), c(4, 1, 2, 5
       if (any(v <= 0 | v >= 1)) {
         return(1e10)
       }
-      a <- (sqrt(h * h + 2 * (x * (1 - x) + t * y * (1 - y))) - h) / 2
+      a <- x * y + t * y * (1 - y)
       p <- c(a, x - a, y - a, h + a)
       if (any(p <= 0)) {
         return(1e10)
@@ -92,7 +92,7 @@ for (n4 in list(c(33, 3, 6, 18), c(12, 18, 7, 23), c(42, 3, 3, 12), c(4, 1, 2, 5
     p <- f[1:4]
     stopifnot(
       abs(sum(p) - 1) < 1e-10,
-      abs(2 * p[1] * p[4] - sum(p[1:2]) * sum(p[3:4]) -
+      abs(p[1] * p[4] - p[2] * p[3] -
         t * sum(p[c(1, 3)]) * sum(p[c(2, 4)])) < 1e-9,
       abs(ref$value + sum(n4 * log(p))) < 1e-6
     )
@@ -100,3 +100,15 @@ for (n4 in list(c(33, 3, 6, 18), c(12, 18, 7, 23), c(42, 3, 3, 12), c(4, 1, 2, 5
   }
 }
 stopifnot(identical(mono_ci(c(0, 0), 0:1, method = "rao"), c(lower = 0, upper = 1)))
+
+# Binary outcome: compare against the rank-sum AUC with midranks.
+x <- rep(1:4, each = 5)
+y <- rep(c(1, 0), 4)[rep(1:8, c(1,4,3,2,2,3,4,1))]
+fit <- mono_tau(x, y, conf_int = FALSE)
+positive <- y == 1
+m <- sum(positive)
+auc <- function(z) {
+  (sum(rank(z)[positive]) - m * (m + 1) / 2) / (m * sum(!positive))
+}
+stopifnot(auc(fit$block) > auc(x),
+          abs(fit$estimate - (2 * auc(fit$block) - 1)) < 1e-12)

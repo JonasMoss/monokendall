@@ -3,7 +3,7 @@ pair_weights <- function(p) {
   k <- ncol(p)
   less <- p * 0
   for (j in 2:k) less[, j] <- less[, j - 1L] + p[, j - 1L]
-  H <- 2 * tcrossprod(less, p) - tcrossprod(rowSums(p))
+  H <- tcrossprod(less, p) - tcrossprod(p, less)
   H[lower.tri(H, diag = TRUE)] <- 0
   H
 }
@@ -53,6 +53,7 @@ near_paths <- function(dp, gap, cap) {
 contrast <- function(p, block, t) {
   S <- outer(block, block, "<") * 1
   T <- 2 * outer(seq_len(ncol(p)), seq_len(ncol(p)), "<") - 1
+  diag(T) <- 0
   A <- S %*% p %*% t(T)
   B <- crossprod(S, p) %*% T
   grad <- A + B - t * matrix(sum(p) - colSums(p), nrow(p), ncol(p), byrow = TRUE)

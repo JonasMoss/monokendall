@@ -36,7 +36,7 @@ for (cells in list(c(33, 3, 6, 18), c(12, 18, 7, 23), c(42, 3, 3, 12), c(4, 1, 2
   stopifnot(max(abs(ci$interval - ref)) < 2e-5)
 }
 
-counts <- matrix(c(95, 5, 50, 50, 5, 95), 3, byrow = TRUE)
+counts <- matrix(c(11, 9, 8, 12, 3, 17), 3, byrow = TRUE)
 fit <- mono_null(counts, 0)
 stopifnot(fit$cuts == 2, fit$violation < 1e-8)
 # Independently solve with all three partition constraints at once.
@@ -44,7 +44,7 @@ h <- as.vector(counts / sum(counts))
 g <- function(v) {
   a <- v[1:3]
   b <- v[4:6]
-  H <- 2 * outer(a, b) - outer(a + b, a + b)
+  H <- outer(a, b) - outer(b, a)
   c(H[1, 2] + H[1, 3], H[1, 3] + H[2, 3], H[1, 2] + H[1, 3] + H[2, 3])
 }
 opt <- nloptr::nloptr(rep(1 / 6, 6), function(v) -sum(h * log(v)),

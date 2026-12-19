@@ -20,10 +20,16 @@ are supported for compatibility.}
 }
 \description{
 Predicts y from x with a nondecreasing function by minimizing absolute
-pairwise sign loss. The estimate is one minus the minimum loss divided
+pairwise sign loss over pairs with unequal responses. The estimate is one minus the minimum loss divided
 by the number of pairs with distinct responses.
 }
 \details{
+For pairs with different responses, a correct ordering earns one point,
+a predicted tie earns half a point and a reversal earns zero. The score is
+twice the maximum average reward minus one. For binary responses the
+average reward is the area under the ROC curve (AUC) of the fitted ranks,
+with the higher response as the positive class.
+
 The estimate uses quadratic time and linear working memory. Equal
 predictors remain together. Among optimal partitions the latest last
 cut is preferred recursively. Wald inference assumes independent

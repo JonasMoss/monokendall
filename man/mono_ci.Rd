@@ -40,7 +40,7 @@ the row-based estimating equation with variance evaluated at each
 candidate value. It returns the full interval if the quadratic is
 not strictly convex. The wilson method requires 0/1 observations and
 the joint law P00=P11=p/2, P01=P10=(1-p)/2. It projects the Wilson
-interval for the agreement probability via max(0,2p^2-1), even for
+interval for the agreement probability via max(0,2p-1), even for
 constant samples. Neither normal nor Wilson intervals guarantee exact
 finite-sample coverage.
 

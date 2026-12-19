@@ -8,7 +8,12 @@
 How well does the order of `x` predict the order of `y`? **monokendall**
 fits a nondecreasing function that can group adjacent values into ties.
 Its score measures the fraction of pairwise ordering loss saved over a
-constant prediction. Swapping `x` and `y` can change the answer.
+constant prediction. Only pairs with different outcomes count. A correct
+ordering earns one point, a predicted tie earns half, and a reversal earns
+zero. The score is twice the best average reward minus one. For binary
+outcomes this equals twice the fitted AUC minus one.
+
+Swapping `x` and `y` can change the answer.
 
 ## Installation
 
@@ -32,4 +37,4 @@ mono_tau(y, x, conf_int = FALSE)$estimate  # 2/3
 
 By default, `mono_tau(x, y)` also requests a 95% confidence interval.
 Inference is experimental. See `?mono_tau` for assumptions and
-[paper/](paper/) for the derivations and coverage experiments.
+[paper/](paper/) for research notes. Earlier coverage experiments used a different tie penalty.

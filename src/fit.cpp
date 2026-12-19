@@ -20,10 +20,10 @@ List fit_blocks(NumericVector x, NumericVector y, bool separate = false) {
         multiple[j+1] = multiple[j];
         double suffix = 0;
         for (int k=j-1; k>=0; --k) {
-            // Distinguishing two levels gains +1 for a win, -1 otherwise.
+            // Distinguishing two levels gains +1 for a win, -1 for a reversal, zero for tied responses.
             for (int i=start[k]; i<start[k+1]; ++i)
                 for (int l=start[j]; l<start[j+1]; ++l)
-                    suffix += y[i]<y[l] ? 1 : -1;
+                    suffix += (y[i]<y[l]) - (y[i]>y[l]);
             cost[k] += suffix;
             if (cost[k] < dp[j+1]) {
                 dp[j+1] = cost[k];
@@ -45,7 +45,7 @@ List fit_blocks(NumericVector x, NumericVector y, bool separate = false) {
         for (int i=0; i<j; ++i) {
             if (y[i]!=y[j]) { ++denom[i]; ++denom[j]; }
             if (separate ? x[i]!=x[j] : block[i]!=block[j]) {
-                int g = y[i]<y[j] ? 1 : -1;
+                int g = (y[i]<y[j]) - (y[i]>y[j]);
                 gain[i]+=g; gain[j]+=g;
             }
         }

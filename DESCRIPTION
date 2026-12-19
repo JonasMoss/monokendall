@@ -4,7 +4,7 @@ Title: Monotone Prediction by Pairwise Ordering
 Version: 0.0.2
 Authors@R: person("Jonas", "Moss", role = c("aut", "cre"), email = "24292739+JonasMoss@users.noreply.github.com")
 Description: Fits an exact monotone partition minimizing absolute pairwise
-    sign loss with ties, and computes deterministic confidence intervals for binary,
+    sign loss over pairs with unequal responses, and computes deterministic confidence intervals for binary,
     ordered and continuous observations.
 License: CC0
 Encoding: UTF-8
